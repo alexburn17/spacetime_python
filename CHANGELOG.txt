@@ -4,3 +4,7 @@ Change Log
 0.0.1 (24/01/2022)
 --------------------
 - First Release
+
+Version 0.1.8
+- Replaced the default spatial basemap with OpenStreetMap.
+- Added automatic map centering and zoom based on dataset extent.
