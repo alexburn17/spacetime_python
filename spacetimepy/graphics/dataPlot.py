@@ -199,7 +199,6 @@ def plot_spatial(cube, df) -> go.Figure:
     max_val = np.nanmax(df["value"])
     min_val = np.nanmin(df["value"])
 
-    coords = cube.get_UL_corner()
 
     fig = px.scatter_mapbox(
         df,
@@ -212,11 +211,20 @@ def plot_spatial(cube, df) -> go.Figure:
         opacity=0.5,
     )
 
+
+    lat_range = df["lat"].max() - df["lat"].min()
+    lon_range = df["lon"].max() - df["lon"].min()
+    extent = max(lat_range, lon_range, 0.0001)
+
     fig.update_layout(
-        mapbox_style='carto-darkmatter',
-        mapbox_zoom=3,
-        mapbox_center={'lat': float(coords[0]), 'lon': float(coords[1])},
+        mapbox_style="open-street-map",
+        mapbox_zoom=float(np.clip(np.log2(180 / extent), 0, 15)),
+        mapbox_center={
+            "lat": float(df["lat"].mean()),
+            "lon": float(df["lon"].mean())
+        }
     )
+
 
     fig = update_fig_layout(fig)
 
